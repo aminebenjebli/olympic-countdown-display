@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte à rebours</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin:0; height:100%; background:#06235e; overflow:hidden; cursor:none; }
+  #stage {
+    position:absolute; left:50%; top:50%; width:1920px; height:1080px;
+    transform-origin:center center; overflow:hidden;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg,#0d4fb8 0%,#1a6fd6 38%,#bfe0fa 78%,#ffffff 100%);
+  }
+  .slogan { position:absolute; color:#fff; font-weight:800; font-style:italic; line-height:1.05;
+            text-shadow:0 3px 8px rgba(0,30,90,.45); }
+  .slogan .y { color:#ffd21f; }
+  #tl { left:60px; top:60px; font-size:58px; }
+  #tl .y { font-size:46px; }
+  #tr { right:70px; top:60px; font-size:60px; text-align:right; }
+  #bottom { position:absolute; left:0; right:0; bottom:58px; text-align:center;
+            font-size:46px; font-style:italic; font-weight:700; color:#0b2f7a; }
+  #bottom b { color:#e11d2e; font-size:60px; }
+  #logoSlot { position:absolute; right:60px; bottom:30px; width:230px; height:110px;
+              display:flex; align-items:center; justify-content:center; }
+  #logoSlot img { max-width:100%; max-height:100%; }
+  svg { position:absolute; left:0; top:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- background art -->
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+      </linearGradient>
+    </defs>
+    <!-- clouds -->
+    <g fill="#fff" opacity=".55">
+      <ellipse cx="1560" cy="330" rx="110" ry="28"/><ellipse cx="1620" cy="310" rx="70" ry="30"/>
+      <ellipse cx="330" cy="520" rx="120" ry="26"/><ellipse cx="400" cy="500" rx="70" ry="28"/>
+    </g>
+    <!-- right skyline -->
+    <g fill="#5e86b8" opacity=".85">
+      <rect x="1340" y="520" width="90" height="360"/><rect x="1440" y="600" width="110" height="280"/>
+      <rect x="1560" y="470" width="80" height="410"/><rect x="1650" y="560" width="120" height="320"/>
+      <rect x="1780" y="520" width="140" height="360"/>
+    </g>
+    <g fill="#3f6aa3" opacity=".9">
+      <rect x="1400" y="650" width="150" height="230"/><rect x="1590" y="640" width="90" height="240"/>
+    </g>
+    <!-- palms right -->
+    <g stroke="#2a4a2a" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M1690 900 Q1700 760 1720 650"/><path d="M1830 900 Q1820 780 1800 700"/>
+    </g>
+    <g fill="#2f7d3a">
+      <path d="M1720 650 q-80 -10 -120 40 q70 -30 120 -30z"/><path d="M1720 650 q80 -10 120 40 q-70 -30 -120 -30z"/>
+      <path d="M1720 650 q-40 -60 -100 -60 q70 20 100 60z"/><path d="M1720 650 q40 -60 100 -60 q-70 20 -100 60z"/>
+      <path d="M1800 700 q-70 -5 -100 35 q60 -25 100 -25z"/><path d="M1800 700 q70 -5 100 35 q-60 -25 -100 -25z"/>
+    </g>
+    <!-- water / ground -->
+    <rect x="0" y="880" width="1920" height="200" fill="url(#sky)"/>
+    <!-- waves left -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M-20 700 Q250 560 520 780" stroke="#fff" stroke-width="16" opacity=".85"/>
+      <path d="M-20 760 Q250 640 480 830" stroke="#1d5fc9" stroke-width="12" opacity=".9"/>
+      <path d="M-20 820 Q260 720 450 880" stroke="#ffd21f" stroke-width="8" opacity=".9"/>
+    </g>
+    <!-- swooshes -->
+    <path d="M60 360 Q300 310 540 330" stroke="#ffd21f" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M1380 360 Q1620 330 1860 290" stroke="#ffd21f" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- bottom stripes -->
+    <path d="M0 1048 Q500 1020 960 1048 T1920 1036" stroke="#1d5fc9" stroke-width="10" fill="none"/>
+    <path d="M0 1066 Q500 1042 960 1066 T1920 1054" stroke="#e11d2e" stroke-width="6" fill="none"/>
+  </svg>
+
+  <div id="tl" class="slogan">Ensemble<br>vers l'événement<br><span class="y" id="eventName">VOTRE ÉVÉNEMENT</span></div>
+  <div id="tr" class="slogan">Rêvez…<br>Entraînez-vous…<br><span class="y" style="color:#fff;font-size:76px">Gagnez !</span></div>
+
+  <!-- clock -->
+  <svg id="clock" width="660" height="660" viewBox="-330 -330 660 660" style="left:630px;top:10px">
+    <circle r="322" fill="#1d5fc9"/>
+    <circle r="300" fill="#fff"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="54" text-anchor="middle" dominant-baseline="central" fill="#111"></g>
+    <!-- centre text -->
+    <text x="0" y="-60" text-anchor="middle" font-size="58" font-weight="800" font-style="italic" fill="#0b2f7a" id="clockTitle">2027</text>
+    <!-- logo slot circle -->
+    <g id="clockLogo"></g>
+    <!-- skyline in clock -->
+    <g fill="#2a62c9" opacity=".85">
+      <rect x="-80" y="130" width="22" height="60"/><rect x="-50" y="110" width="26" height="80"/>
+      <rect x="-14" y="90" width="28" height="100"/><rect x="20" y="120" width="24" height="70"/>
+      <rect x="52" y="140" width="22" height="50"/>
+    </g>
+    <path d="M-120 190 Q0 170 120 190" stroke="#2a62c9" stroke-width="3" fill="none"/>
+    <!-- hands -->
+    <line id="hH" x1="0" y1="0" x2="0" y2="-150" stroke="#e11d2e" stroke-width="16" stroke-linecap="round"/>
+    <line id="hM" x1="0" y1="0" x2="0" y2="-230" stroke="#e11d2e" stroke-width="11" stroke-linecap="round"/>
+    <line id="hS" x1="0" y1="30" x2="0" y2="-250" stroke="#1d5fc9" stroke-width="4" stroke-linecap="round"/>
+    <circle r="22" fill="#111"/>
+  </svg>
+
+  <!-- LED panel -->
+  <div style="position:absolute;left:560px;top:690px;width:800px;height:210px;border-radius:30px;background:#1d5fc9;box-shadow:0 8px 20px rgba(0,20,80,.4)">
+    <div style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:20px;background:#0b0b0e"></div>
+  </div>
+  <svg id="led" width="470" height="170" style="left:600px;top:710px"></svg>
+  <div style="position:absolute;left:1090px;top:745px;width:250px;color:#fff;font-weight:800;line-height:1">
+    <div style="font-size:70px">Jours</div>
+    <div style="font-size:42px;margin-top:6px">Restants</div>
+  </div>
+
+  <div id="bottom">Plus que <b id="bDays">0</b> jours pour réaliser nos rêves !</div>
+  <div id="logoSlot"></div>
+</div>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  targetDate: "2027-12-08",          // YYYY-MM-DD : le jour où le compteur atteint 0
+  timeZone:   "Africa/Tunis",
+  eventName:  "VOTRE ÉVÉNEMENT",  // texte jaune en haut à gauche
+  clockTitle: "2027",                // texte au centre de l'horloge
+  logoUrl:    ""                     // ex: "logo.png" (logo officiel approuvé par le client)
+};
+/* ========================================== */
+
+document.getElementById('eventName').textContent = CONFIG.eventName;
+document.getElementById('clockTitle').textContent = CONFIG.clockTitle;
+if (CONFIG.logoUrl) {
+  const img = document.createElement('img'); img.src = CONFIG.logoUrl;
+  document.getElementById('logoSlot').appendChild(img);
+  const cl = document.createElementNS('http://www.w3.org/2000/svg','image');
+  cl.setAttribute('href', CONFIG.logoUrl); cl.setAttribute('x',-90); cl.setAttribute('y',-250);
+  cl.setAttribute('width',180); cl.setAttribute('height',110);
+  document.getElementById('clockLogo').appendChild(cl);
+}
+
+/* scale stage to fit any screen */
+function fit(){
+  const s = Math.min(innerWidth/1920, innerHeight/1080);
+  const st = document.getElementById('stage');
+  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+/* clock face */
+const NS='http://www.w3.org/2000/svg';
+const ticks=document.getElementById('ticks'), nums=document.getElementById('nums');
+for(let i=0;i<60;i++){
+  const a=i*6*Math.PI/180, big=i%5===0;
+  const r1=big?262:274, r2=292;
+  const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',Math.sin(a)*r1); l.setAttribute('y1',-Math.cos(a)*r1);
+  l.setAttribute('x2',Math.sin(a)*r2); l.setAttribute('y2',-Math.cos(a)*r2);
+  l.setAttribute('stroke','#111'); l.setAttribute('stroke-width',big?9:3);
+  ticks.appendChild(l);
+}
+for(let n=1;n<=12;n++){
+  const a=n*30*Math.PI/180;
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',Math.sin(a)*222); t.setAttribute('y',-Math.cos(a)*222);
+  t.textContent=n; nums.appendChild(t);
+}
+
+/* 7-segment LED */
+const SEG = { // a b c d e f g
+  0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'
+};
+function segPoly(name,x,y,w,h,t){
+  const g=4;
+  const hex=(cx,cy,len,horiz)=>{
+    const a=len/2,b=t/2;
+    let pts=[[-a,0],[-a+b,-b],[a-b,-b],[a,0],[a-b,b],[-a+b,b]];
+    if(!horiz) pts=pts.map(([px,py])=>[py,px]);
+    return pts.map(([px,py])=>(cx+px)+','+(cy+py)).join(' ');
+  };
+  const hl=w-t-g, vl=h/2-t-g+t/2;
+  const C={
+    a:hex(x+w/2,y+t/2,hl,true), g:hex(x+w/2,y+h/2,hl,true), d:hex(x+w/2,y+h-t/2,hl,true),
+    f:hex(x+t/2,y+h/4+t/4,vl,false), b:hex(x+w-t/2,y+h/4+t/4,vl,false),
+    e:hex(x+t/2,y+3*h/4-t/4,vl,false), c:hex(x+w-t/2,y+3*h/4-t/4,vl,false)
+  };
+  return C[name];
+}
+const led=document.getElementById('led');
+let ledCount=0;
+function drawLED(value){
+  const s=String(value).padStart(3,'0');
+  if(s.length!==ledCount){
+    ledCount=s.length; led.innerHTML='';
+    const dw=125,gap=22,total=ledCount*dw+(ledCount-1)*gap;
+    led.setAttribute('viewBox',`0 0 ${total} 170`);
+    for(let i=0;i<ledCount;i++){
+      const g=document.createElementNS(NS,'g'); g.dataset.i=i;
+      'abcdefg'.split('').forEach(sg=>{
+        const p=document.createElementNS(NS,'polygon');
+        p.setAttribute('points',segPoly(sg,i*(dw+gap),5,dw,160,20));
+        p.dataset.s=sg; g.appendChild(p);
+      });
+      led.appendChild(g);
+    }
+  }
+  [...led.children].forEach((g,i)=>{
+    const on=SEG[s[i]];
+    [...g.children].forEach(p=>{
+      const lit=on.includes(p.dataset.s);
+      p.setAttribute('fill',lit?'#ff2a1a':'#2a0a0a');
+      p.setAttribute('style',lit?'filter:drop-shadow(0 0 6px #ff3b2a)':'');
+    });
+  });
+}
+
+/* time in Tunis */
+function tunisNow(){
+  const f=new Intl.DateTimeFormat('en-GB',{timeZone:CONFIG.timeZone,hour12:false,
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const o={}; f.formatToParts(new Date()).forEach(p=>o[p.type]=p.value);
+  return {y:+o.year,mo:+o.month,d:+o.day,h:(+o.hour)%24,mi:+o.minute,s:+o.second};
+}
+function daysLeft(n){
+  const [ty,tm,td]=CONFIG.targetDate.split('-').map(Number);
+  const diff=(Date.UTC(ty,tm-1,td)-Date.UTC(n.y,n.mo-1,n.d))/86400000;
+  return Math.max(0,Math.round(diff));
+}
+function tick(){
+  const n=tunisNow(), d=daysLeft(n);
+  drawLED(d);
+  document.getElementById('bDays').textContent=d;
+  const sec=n.s, min=n.mi+sec/60, hr=(n.h%12)+min/60;
+  document.getElementById('hS').setAttribute('transform',`rotate(${sec*6})`);
+  document.getElementById('hM').setAttribute('transform',`rotate(${min*6})`);
+  document.getElementById('hH').setAttribute('transform',`rotate(${hr*30})`);
+}
+tick(); setInterval(tick,1000);
+setTimeout(()=>location.reload(), 6*3600*1000); // rafraîchissement de sécurité
+</script>
+</body>
+</html>
