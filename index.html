@@ -2,148 +2,302 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Compte à rebours</title>
+<title>Compte à rebours – Jeux Olympiques Los Angeles 2028</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  html, body { margin:0; height:100%; background:#06235e; overflow:hidden; cursor:none; }
+  html, body { margin:0; height:100%; background:#041a4a; overflow:hidden; cursor:none; }
   #stage {
     position:absolute; left:50%; top:50%; width:1920px; height:1080px;
     transform-origin:center center; overflow:hidden;
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: linear-gradient(180deg,#0d4fb8 0%,#1a6fd6 38%,#bfe0fa 78%,#ffffff 100%);
   }
-  .slogan { position:absolute; color:#fff; font-weight:800; font-style:italic; line-height:1.05;
-            text-shadow:0 3px 8px rgba(0,30,90,.45); }
+  svg { position:absolute; left:0; top:0; overflow:visible; }
+  .slogan { position:absolute; color:#fff; font-weight:900; font-style:italic; line-height:1.02;
+            letter-spacing:-.5px; text-shadow:0 4px 10px rgba(0,25,80,.55), 0 0 2px rgba(0,25,80,.6); }
   .slogan .y { color:#ffd21f; }
-  #tl { left:60px; top:60px; font-size:58px; }
-  #tl .y { font-size:46px; }
-  #tr { right:70px; top:60px; font-size:60px; text-align:right; }
-  #bottom { position:absolute; left:0; right:0; bottom:58px; text-align:center;
-            font-size:46px; font-style:italic; font-weight:700; color:#0b2f7a; }
-  #bottom b { color:#e11d2e; font-size:60px; }
-  #logoSlot { position:absolute; right:60px; bottom:30px; width:230px; height:110px;
-              display:flex; align-items:center; justify-content:center; }
-  #logoSlot img { max-width:100%; max-height:100%; }
-  svg { position:absolute; left:0; top:0; }
+  #tl { left:70px; top:52px; font-size:76px; transform:rotate(-4deg); transform-origin:left top; }
+  #tl .y { font-size:66px; display:inline-block; margin-top:6px; }
+  #tr { right:80px; top:52px; font-size:64px; text-align:right; transform:rotate(-4deg); transform-origin:right top; }
+  #tr .big { font-size:92px; }
+  #bottom { position:absolute; left:120px; right:360px; bottom:40px; text-align:center;
+            font-size:50px; font-style:italic; font-weight:800; color:#0b2f7a; letter-spacing:-.5px; white-space:nowrap; }
+  #bottom b { color:#e11d2e; font-size:72px; font-weight:900; }
+  #panelLabel { position:absolute; left:1100px; top:752px; width:240px; color:#fff; font-weight:900; line-height:1; text-align:center; }
+  #panelLabel .j { font-size:84px; letter-spacing:-1px; }
+  #panelLabel .r { font-size:44px; margin-top:4px; font-weight:800; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <!-- background art -->
+
+  <!-- ===== Background art ===== -->
   <svg width="1920" height="1080" viewBox="0 0 1920 1080">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-        <stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a3fa8"/>
+        <stop offset=".35" stop-color="#1d6fe0"/>
+        <stop offset=".7" stop-color="#8cc8f5"/>
+        <stop offset="1" stop-color="#eaf5ff"/>
       </linearGradient>
+      <linearGradient id="leftPanel" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+        <stop offset="1" stop-color="#dcecff" stop-opacity=".75"/>
+      </linearGradient>
+      <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6d8fbf"/><stop offset=".5" stop-color="#9fbde3"/><stop offset="1" stop-color="#5677a8"/>
+      </linearGradient>
+      <linearGradient id="tower2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4b6b9c"/><stop offset=".5" stop-color="#7d9cc9"/><stop offset="1" stop-color="#3d5c8c"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7fc4ee"/><stop offset="1" stop-color="#cfeaff"/>
+      </linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse">
+        <rect width="14" height="18" fill="none"/><rect x="3" y="4" width="8" height="9" fill="#dbe9fa" opacity=".55"/>
+      </pattern>
+      <!-- palm tree -->
+      <symbol id="palm" viewBox="-80 -230 160 240" overflow="visible">
+        <path d="M0 10 C6 -60 -4 -140 8 -205" stroke="#5a4a32" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g fill="#2f7d3a">
+          <path d="M8 -205 C-30 -225 -70 -210 -88 -175 C-55 -200 -25 -205 8 -200z"/>
+          <path d="M8 -205 C45 -225 85 -210 100 -172 C70 -198 40 -205 8 -200z"/>
+          <path d="M8 -205 C-10 -245 -45 -255 -70 -240 C-35 -238 -12 -225 8 -205z"/>
+          <path d="M8 -205 C25 -245 60 -255 85 -238 C50 -236 28 -225 8 -205z"/>
+          <path d="M8 -205 C-25 -195 -50 -165 -55 -135 C-35 -165 -15 -185 8 -200z"/>
+          <path d="M8 -205 C40 -195 62 -165 65 -132 C48 -165 28 -185 8 -200z"/>
+        </g>
+      </symbol>
     </defs>
-    <!-- clouds -->
-    <g fill="#fff" opacity=".55">
-      <ellipse cx="1560" cy="330" rx="110" ry="28"/><ellipse cx="1620" cy="310" rx="70" ry="30"/>
-      <ellipse cx="330" cy="520" rx="120" ry="26"/><ellipse cx="400" cy="500" rx="70" ry="28"/>
+
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+
+    <!-- sun glow + clouds -->
+    <circle cx="1650" cy="250" r="260" fill="url(#sun)" opacity=".5"/>
+    <g fill="#fff" opacity=".8">
+      <ellipse cx="1560" cy="380" rx="120" ry="26"/><ellipse cx="1625" cy="360" rx="75" ry="32"/><ellipse cx="1500" cy="372" rx="55" ry="22"/>
+      <ellipse cx="1820" cy="300" rx="80" ry="20"/><ellipse cx="1860" cy="285" rx="50" ry="22"/>
+      <ellipse cx="1420" cy="470" rx="70" ry="16"/>
     </g>
-    <!-- right skyline -->
-    <g fill="#5e86b8" opacity=".85">
-      <rect x="1340" y="520" width="90" height="360"/><rect x="1440" y="600" width="110" height="280"/>
-      <rect x="1560" y="470" width="80" height="410"/><rect x="1650" y="560" width="120" height="320"/>
-      <rect x="1780" y="520" width="140" height="360"/>
+
+    <!-- ===== Right: LA skyline ===== -->
+    <g>
+      <rect x="1360" y="560" width="70" height="330" fill="url(#tower2)"/>
+      <rect x="1430" y="610" width="60" height="280" fill="url(#tower)"/>
+      <polygon points="1500,500 1540,470 1580,500 1580,890 1500,890" fill="url(#tower)"/>
+      <rect x="1590" y="430" width="90" height="460" fill="url(#tower2)"/>
+      <rect x="1600" y="410" width="70" height="20" fill="#3d5c8c"/>
+      <rect x="1690" y="520" width="80" height="370" fill="url(#tower)"/>
+      <rect x="1780" y="470" width="75" height="420" fill="url(#tower2)"/>
+      <rect x="1855" y="560" width="70" height="330" fill="url(#tower)"/>
+      <g fill="url(#win)">
+        <rect x="1360" y="560" width="70" height="330"/><rect x="1500" y="505" width="80" height="385"/>
+        <rect x="1590" y="430" width="90" height="460"/><rect x="1780" y="470" width="75" height="420"/>
+        <rect x="1690" y="520" width="80" height="370"/>
+      </g>
+      <!-- low buildings -->
+      <g fill="#c9a77f" opacity=".9">
+        <rect x="1340" y="790" width="120" height="100"/><rect x="1470" y="810" width="110" height="80"/>
+        <rect x="1720" y="800" width="130" height="90"/>
+      </g>
+      <!-- water -->
+      <rect x="1300" y="880" width="620" height="200" fill="url(#water)"/>
+      <g stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round">
+        <line x1="1380" y1="910" x2="1440" y2="910"/><line x1="1560" y1="930" x2="1640" y2="930"/><line x1="1760" y1="915" x2="1830" y2="915"/>
+      </g>
+      <!-- palms -->
+      <use href="#palm" x="1330" y="660" width="150" height="230"/>
+      <use href="#palm" x="1440" y="700" width="120" height="190"/>
+      <use href="#palm" x="1700" y="620" width="170" height="270"/>
+      <use href="#palm" x="1820" y="680" width="130" height="210"/>
+      <use href="#palm" x="1580" y="730" width="100" height="160"/>
     </g>
-    <g fill="#3f6aa3" opacity=".9">
-      <rect x="1400" y="650" width="150" height="230"/><rect x="1590" y="640" width="90" height="240"/>
-    </g>
-    <!-- palms right -->
-    <g stroke="#2a4a2a" stroke-width="10" stroke-linecap="round" fill="none">
-      <path d="M1690 900 Q1700 760 1720 650"/><path d="M1830 900 Q1820 780 1800 700"/>
-    </g>
-    <g fill="#2f7d3a">
-      <path d="M1720 650 q-80 -10 -120 40 q70 -30 120 -30z"/><path d="M1720 650 q80 -10 120 40 q-70 -30 -120 -30z"/>
-      <path d="M1720 650 q-40 -60 -100 -60 q70 20 100 60z"/><path d="M1720 650 q40 -60 100 -60 q-70 20 -100 60z"/>
-      <path d="M1800 700 q-70 -5 -100 35 q60 -25 100 -25z"/><path d="M1800 700 q70 -5 100 35 q-60 -25 -100 -25z"/>
-    </g>
-    <!-- water / ground -->
-    <rect x="0" y="880" width="1920" height="200" fill="url(#sky)"/>
-    <!-- waves left -->
+
+    <!-- ===== Left: light panel with blue/yellow swooshes ===== -->
+    <path d="M0 360 C180 330 420 360 560 420 L560 1080 L0 1080 Z" fill="url(#leftPanel)"/>
     <g fill="none" stroke-linecap="round">
-      <path d="M-20 700 Q250 560 520 780" stroke="#fff" stroke-width="16" opacity=".85"/>
-      <path d="M-20 760 Q250 640 480 830" stroke="#1d5fc9" stroke-width="12" opacity=".9"/>
-      <path d="M-20 820 Q260 720 450 880" stroke="#ffd21f" stroke-width="8" opacity=".9"/>
+      <path d="M0 395 C200 360 420 380 560 440" stroke="#1d5fc9" stroke-width="14"/>
+      <path d="M-10 640 C150 560 350 590 520 700" stroke="#1d5fc9" stroke-width="10" opacity=".35"/>
+      <path d="M-20 980 C200 900 380 940 560 1010" stroke="#1d5fc9" stroke-width="12" opacity=".8"/>
     </g>
-    <!-- swooshes -->
-    <path d="M60 360 Q300 310 540 330" stroke="#ffd21f" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <path d="M1380 360 Q1620 330 1860 290" stroke="#ffd21f" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <!-- bottom stripes -->
-    <path d="M0 1048 Q500 1020 960 1048 T1920 1036" stroke="#1d5fc9" stroke-width="10" fill="none"/>
-    <path d="M0 1066 Q500 1042 960 1066 T1920 1054" stroke="#e11d2e" stroke-width="6" fill="none"/>
+
+    <!-- yellow underline swooshes under slogans -->
+    <path d="M70 348 C220 322 420 300 590 282" stroke="#ffd21f" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M1400 365 C1580 345 1720 320 1860 290" stroke="#ffd21f" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+    <!-- ===== Bottom white band with tricolour stripes ===== -->
+    <path d="M0 960 C500 920 1100 990 1920 930 L1920 1080 L0 1080 Z" fill="#ffffff"/>
+    <path d="M0 958 C500 918 1100 988 1920 928" stroke="#1d5fc9" stroke-width="12" fill="none"/>
+    <path d="M300 1060 C800 1030 1300 1060 1600 1045" stroke="#1d5fc9" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M500 1072 C900 1052 1300 1074 1560 1062" stroke="#e11d2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+    <!-- ===== Athlete pictograms (left) ===== -->
+    <g stroke="#1748a8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- runner -->
+      <g transform="translate(240 490) scale(1.4)">
+        <circle cx="22" cy="-72" r="12" fill="#1748a8" stroke="none"/>
+        <path d="M14 -55 L-4 -12" stroke-width="16"/>
+        <path d="M10 -48 L32 -30 L52 -44" stroke-width="10"/>
+        <path d="M8 -48 L-14 -36 L-30 -50" stroke-width="10"/>
+        <path d="M-4 -12 L22 6 L16 40" stroke-width="12"/>
+        <path d="M-4 -12 L-20 16 L-50 22" stroke-width="12"/>
+      </g>
+      <!-- swimmer -->
+      <g transform="translate(250 650) scale(1.3)">
+        <circle cx="62" cy="-10" r="12" fill="#1748a8" stroke="none"/>
+        <path d="M44 -2 L-40 4" stroke-width="15"/>
+        <path d="M38 -6 L64 -38 L92 -24" stroke-width="10"/>
+        <path d="M-40 4 L-78 -2" stroke-width="11"/>
+        <path d="M-95 22 C-70 10 -45 30 -20 18 C5 6 30 30 55 18 C80 6 100 26 115 18" stroke="#1d5fc9" stroke-width="6"/>
+        <path d="M-85 36 C-60 26 -35 44 -10 34 C15 24 40 44 65 34" stroke="#1d5fc9" stroke-width="5" opacity=".6"/>
+      </g>
+      <!-- karate kick -->
+      <g transform="translate(165 830) scale(1.2)">
+        <circle cx="-28" cy="-78" r="12" fill="#1748a8" stroke="none"/>
+        <path d="M-26 -60 L-18 -14" stroke-width="16"/>
+        <path d="M-18 -14 L28 -42 L74 -66" stroke-width="12"/>
+        <path d="M-18 -14 L-22 30 L-30 66" stroke-width="12"/>
+        <path d="M-26 -52 L-50 -36 L-46 -18" stroke-width="10"/>
+        <path d="M-22 -54 L2 -66" stroke-width="10"/>
+      </g>
+      <!-- wheelchair basketball -->
+      <g transform="translate(430 850) scale(1.2)">
+        <circle cx="0" cy="34" r="38" stroke-width="6"/>
+        <path d="M0 -4 L0 72 M-38 34 L38 34" stroke-width="3"/>
+        <circle cx="6" cy="-62" r="12" fill="#1748a8" stroke="none"/>
+        <path d="M2 -46 L-4 2" stroke-width="16"/>
+        <path d="M-4 2 L34 6 L40 38" stroke-width="12"/>
+        <path d="M2 -40 L26 -70 L38 -94" stroke-width="10"/>
+        <path d="M0 -38 L-20 -16" stroke-width="10"/>
+        <circle cx="44" cy="-110" r="15" fill="#f08a24" stroke="#1748a8" stroke-width="3"/>
+        <path d="M30 -110 H58 M44 -124 V-96" stroke="#1748a8" stroke-width="2"/>
+      </g>
+    </g>
   </svg>
 
-  <div id="tl" class="slogan">Ensemble<br>vers l'événement<br><span class="y" id="eventName">VOTRE ÉVÉNEMENT</span></div>
-  <div id="tr" class="slogan">Rêvez…<br>Entraînez-vous…<br><span class="y" style="color:#fff;font-size:76px">Gagnez !</span></div>
+  <!-- ===== Slogans ===== -->
+  <div id="tl" class="slogan">Ensemble<br>vers les<br><span class="y" id="eventName">Jeux Olympiques</span></div>
+  <div id="tr" class="slogan">Rêvez…<br>Entraînez-vous…<br><span class="big">Gagnez !</span></div>
 
-  <!-- clock -->
-  <svg id="clock" width="660" height="660" viewBox="-330 -330 660 660" style="left:630px;top:10px">
-    <circle r="322" fill="#1d5fc9"/>
-    <circle r="300" fill="#fff"/>
+  <!-- ===== Clock ===== -->
+  <svg id="clock" width="740" height="740" viewBox="-370 -370 740 740" style="left:590px;top:-6px">
+    <defs>
+      <radialGradient id="face" cx=".5" cy=".42" r=".6">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".85" stop-color="#f3f7fc"/><stop offset="1" stop-color="#dfe8f4"/>
+      </radialGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b82f0"/><stop offset="1" stop-color="#1546a8"/>
+      </linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00194d" flood-opacity=".45"/>
+      </filter>
+      <filter id="hsh"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-opacity=".35"/></filter>
+      <!-- Five interlaced rings -->
+      <symbol id="rings" viewBox="-104 -36 208 104" overflow="visible">
+        <clipPath id="rc1"><rect x="-80" y="16" width="30" height="30"/></clipPath>
+        <clipPath id="rc2"><rect x="-15" y="16" width="30" height="30"/></clipPath>
+        <clipPath id="rc3"><rect x="50" y="16" width="30" height="30"/></clipPath>
+        <g fill="none" stroke-width="7">
+          <circle cx="-68" cy="0" r="30" stroke="#0081c8"/>
+          <circle cx="0" cy="0" r="30" stroke="#000"/>
+          <circle cx="68" cy="0" r="30" stroke="#ee334e"/>
+          <circle cx="-34" cy="30" r="30" stroke="#fcb131"/>
+          <circle cx="34" cy="30" r="30" stroke="#00a651"/>
+          <circle cx="-68" cy="0" r="30" stroke="#0081c8" clip-path="url(#rc1)"/>
+          <circle cx="0" cy="0" r="30" stroke="#000" clip-path="url(#rc2)"/>
+          <circle cx="68" cy="0" r="30" stroke="#ee334e" clip-path="url(#rc3)"/>
+        </g>
+      </symbol>
+    </defs>
+
+    <circle r="352" fill="url(#rim)" filter="url(#sh)"/>
+    <circle r="352" fill="none" stroke="#7fb2ff" stroke-width="3" opacity=".7"/>
+    <circle r="328" fill="url(#face)"/>
+    <circle r="328" fill="none" stroke="#0e3a8c" stroke-width="3" opacity=".25"/>
     <g id="ticks"></g>
-    <g id="nums" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="54" text-anchor="middle" dominant-baseline="central" fill="#111"></g>
-    <!-- centre text -->
-    <text x="0" y="-60" text-anchor="middle" font-size="58" font-weight="800" font-style="italic" fill="#0b2f7a" id="clockTitle">2027</text>
-    <!-- logo slot circle -->
-    <g id="clockLogo"></g>
-    <!-- skyline in clock -->
-    <g fill="#2a62c9" opacity=".85">
-      <rect x="-80" y="130" width="22" height="60"/><rect x="-50" y="110" width="26" height="80"/>
-      <rect x="-14" y="90" width="28" height="100"/><rect x="20" y="120" width="24" height="70"/>
-      <rect x="52" y="140" width="22" height="50"/>
+    <g id="nums" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="60" text-anchor="middle" dominant-baseline="central" fill="#111"></g>
+
+    <!-- rings + title -->
+    <use href="#rings" x="-95" y="-195" width="190" height="95" id="clockRings"/>
+    <text x="0" y="-48" text-anchor="middle" font-size="50" font-weight="900" font-style="italic"
+          fill="#0b2f7a" letter-spacing="-1" id="clockTitle">LOS ANGELES 2028</text>
+
+    <!-- skyline + palms inside the clock -->
+    <g transform="translate(0 175) scale(.82)">
+      <g fill="#2a62c9" opacity=".9">
+        <rect x="-110" y="-40" width="20" height="40"/><rect x="-86" y="-70" width="24" height="70"/>
+        <rect x="-58" y="-55" width="22" height="55"/><rect x="-32" y="-110" width="30" height="110"/>
+        <rect x="2" y="-130" width="26" height="130"/><rect x="32" y="-85" width="24" height="85"/>
+        <rect x="60" y="-60" width="22" height="60"/><rect x="86" y="-35" width="22" height="35"/>
+      </g>
+      <rect x="-130" y="-4" width="260" height="6" fill="#2a62c9" opacity=".6"/>
+      <use href="#palm2" x="-150" y="-130" width="70" height="130"/>
+      <use href="#palm2" x="85" y="-100" width="55" height="100"/>
     </g>
-    <path d="M-120 190 Q0 170 120 190" stroke="#2a62c9" stroke-width="3" fill="none"/>
-    <!-- hands -->
-    <line id="hH" x1="0" y1="0" x2="0" y2="-150" stroke="#e11d2e" stroke-width="16" stroke-linecap="round"/>
-    <line id="hM" x1="0" y1="0" x2="0" y2="-230" stroke="#e11d2e" stroke-width="11" stroke-linecap="round"/>
-    <line id="hS" x1="0" y1="30" x2="0" y2="-250" stroke="#1d5fc9" stroke-width="4" stroke-linecap="round"/>
-    <circle r="22" fill="#111"/>
+    <symbol id="palm2" viewBox="-80 -230 160 240" overflow="visible">
+      <path d="M0 10 C6 -60 -4 -140 8 -205" stroke="#1d4fb0" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g fill="#1d4fb0">
+        <path d="M8 -205 C-30 -225 -70 -210 -88 -175 C-55 -200 -25 -205 8 -200z"/>
+        <path d="M8 -205 C45 -225 85 -210 100 -172 C70 -198 40 -205 8 -200z"/>
+        <path d="M8 -205 C-10 -245 -45 -255 -70 -240 C-35 -238 -12 -225 8 -205z"/>
+        <path d="M8 -205 C25 -245 60 -255 85 -238 C50 -236 28 -225 8 -205z"/>
+        <path d="M8 -205 C-25 -195 -50 -165 -55 -135 C-35 -165 -15 -185 8 -200z"/>
+        <path d="M8 -205 C40 -195 62 -165 65 -132 C48 -165 28 -185 8 -200z"/>
+      </g>
+    </symbol>
+
+    <!-- hands (with tricolour speed trail on the minute hand) -->
+    <g id="hM" filter="url(#hsh)">
+      <path d="M0 30 L-7 -40 L0 -262 L7 -40 Z" fill="#e11d2e"/>
+      <path d="M-10 -120 Q-30 -190 -6 -250" stroke="#1d5fc9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M-20 -110 Q-42 -180 -18 -240" stroke="#e11d2e" stroke-width="4" fill="none" stroke-linecap="round" opacity=".35"/>
+    </g>
+    <g id="hH" filter="url(#hsh)">
+      <path d="M0 24 L-10 -30 L0 -175 L10 -30 Z" fill="#c4121f"/>
+    </g>
+    <g id="hS">
+      <line x1="0" y1="40" x2="0" y2="-280" stroke="#1d5fc9" stroke-width="4" stroke-linecap="round"/>
+      <circle r="9" fill="#1d5fc9"/>
+    </g>
+    <circle r="24" fill="#111"/>
+    <circle r="24" fill="none" stroke="#555" stroke-width="3"/>
+    <circle r="8" fill="#444"/>
   </svg>
 
-  <!-- LED panel -->
-  <div style="position:absolute;left:560px;top:690px;width:800px;height:210px;border-radius:30px;background:#1d5fc9;box-shadow:0 8px 20px rgba(0,20,80,.4)">
-    <div style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:20px;background:#0b0b0e"></div>
+  <!-- ===== LED panel ===== -->
+  <div style="position:absolute;left:540px;top:700px;width:840px;height:220px;border-radius:34px;
+              background:linear-gradient(180deg,#3b82f0,#1546a8);box-shadow:0 12px 26px rgba(0,20,80,.5)">
+    <div style="position:absolute;left:18px;top:18px;right:18px;bottom:18px;border-radius:22px;
+                background:linear-gradient(180deg,#141418,#050507);box-shadow:inset 0 4px 14px rgba(0,0,0,.8)"></div>
+    <div style="position:absolute;left:44px;top:30px;width:500px;height:160px;border-radius:8px;background:#120404;opacity:.9"></div>
   </div>
-  <svg id="led" width="470" height="170" style="left:600px;top:710px"></svg>
-  <div style="position:absolute;left:1090px;top:745px;width:250px;color:#fff;font-weight:800;line-height:1">
-    <div style="font-size:70px">Jours</div>
-    <div style="font-size:42px;margin-top:6px">Restants</div>
-  </div>
+  <svg id="led" width="470" height="170" style="left:560px;top:725px"></svg>
+  <div id="panelLabel"><div class="j">Jours</div><div class="r">Restants</div></div>
 
-  <div id="bottom">Plus que <b id="bDays">0</b> jours pour réaliser nos rêves !</div>
-  <div id="logoSlot"></div>
+  <!-- ===== Bottom line + rings ===== -->
+  <div id="bottom">Plus qu’ <b id="bDays">0</b> jours pour réaliser nos rêves olympiques !</div>
+  <svg width="250" height="125" style="left:1630px;top:940px"><use href="#rings" width="250" height="125"/></svg>
 </div>
 
 <script>
 /* ================= CONFIG ================= */
 const CONFIG = {
-  targetDate: "2027-12-08",          // YYYY-MM-DD : le jour où le compteur atteint 0
+  targetDate: "2028-07-14",          // YYYY-MM-DD : cérémonie d'ouverture LA 2028 (le compteur atteint 0 ce jour-là)
   timeZone:   "Africa/Tunis",
-  eventName:  "VOTRE ÉVÉNEMENT",  // texte jaune en haut à gauche
-  clockTitle: "2027",                // texte au centre de l'horloge
-  logoUrl:    ""                     // ex: "logo.png" (logo officiel approuvé par le client)
+  eventName:  "Jeux Olympiques",     // texte jaune en haut à gauche
+  clockTitle: "LOS ANGELES 2028"     // texte au centre de l'horloge
 };
 /* ========================================== */
 
 document.getElementById('eventName').textContent = CONFIG.eventName;
 document.getElementById('clockTitle').textContent = CONFIG.clockTitle;
-if (CONFIG.logoUrl) {
-  const img = document.createElement('img'); img.src = CONFIG.logoUrl;
-  document.getElementById('logoSlot').appendChild(img);
-  const cl = document.createElementNS('http://www.w3.org/2000/svg','image');
-  cl.setAttribute('href', CONFIG.logoUrl); cl.setAttribute('x',-90); cl.setAttribute('y',-250);
-  cl.setAttribute('width',180); cl.setAttribute('height',110);
-  document.getElementById('clockLogo').appendChild(cl);
-}
 
 /* scale stage to fit any screen */
 function fit(){
   const s = Math.min(innerWidth/1920, innerHeight/1080);
-  const st = document.getElementById('stage');
-  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
 }
 addEventListener('resize', fit); fit();
 
@@ -152,24 +306,22 @@ const NS='http://www.w3.org/2000/svg';
 const ticks=document.getElementById('ticks'), nums=document.getElementById('nums');
 for(let i=0;i<60;i++){
   const a=i*6*Math.PI/180, big=i%5===0;
-  const r1=big?262:274, r2=292;
+  const r1=big?286:300, r2=318;
   const l=document.createElementNS(NS,'line');
   l.setAttribute('x1',Math.sin(a)*r1); l.setAttribute('y1',-Math.cos(a)*r1);
   l.setAttribute('x2',Math.sin(a)*r2); l.setAttribute('y2',-Math.cos(a)*r2);
-  l.setAttribute('stroke','#111'); l.setAttribute('stroke-width',big?9:3);
+  l.setAttribute('stroke','#111'); l.setAttribute('stroke-width',big?10:3);
   ticks.appendChild(l);
 }
 for(let n=1;n<=12;n++){
   const a=n*30*Math.PI/180;
   const t=document.createElementNS(NS,'text');
-  t.setAttribute('x',Math.sin(a)*222); t.setAttribute('y',-Math.cos(a)*222);
+  t.setAttribute('x',Math.sin(a)*245); t.setAttribute('y',-Math.cos(a)*245);
   t.textContent=n; nums.appendChild(t);
 }
 
 /* 7-segment LED */
-const SEG = { // a b c d e f g
-  0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'
-};
+const SEG = {0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
 function segPoly(name,x,y,w,h,t){
   const g=4;
   const hex=(cx,cy,len,horiz)=>{
@@ -195,10 +347,11 @@ function drawLED(value){
     const dw=125,gap=22,total=ledCount*dw+(ledCount-1)*gap;
     led.setAttribute('viewBox',`0 0 ${total} 170`);
     for(let i=0;i<ledCount;i++){
-      const g=document.createElementNS(NS,'g'); g.dataset.i=i;
+      const g=document.createElementNS(NS,'g');
       'abcdefg'.split('').forEach(sg=>{
         const p=document.createElementNS(NS,'polygon');
-        p.setAttribute('points',segPoly(sg,i*(dw+gap),5,dw,160,20));
+        p.setAttribute('points',segPoly(sg,i*(dw+gap)+8,5,dw,160,20));
+        p.setAttribute('transform',`skewX(-6)`);
         p.dataset.s=sg; g.appendChild(p);
       });
       led.appendChild(g);
@@ -208,14 +361,14 @@ function drawLED(value){
     const on=SEG[s[i]];
     [...g.children].forEach(p=>{
       const lit=on.includes(p.dataset.s);
-      p.setAttribute('fill',lit?'#ff2a1a':'#2a0a0a');
-      p.setAttribute('style',lit?'filter:drop-shadow(0 0 6px #ff3b2a)':'');
+      p.setAttribute('fill',lit?'#ff2a1a':'#2a0808');
+      p.setAttribute('style',lit?'filter:drop-shadow(0 0 8px #ff3b2a)':'');
     });
   });
 }
 
-/* time in Tunis */
-function tunisNow(){
+/* local time in the configured time zone */
+function localNow(){
   const f=new Intl.DateTimeFormat('en-GB',{timeZone:CONFIG.timeZone,hour12:false,
     year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   const o={}; f.formatToParts(new Date()).forEach(p=>o[p.type]=p.value);
@@ -227,7 +380,7 @@ function daysLeft(n){
   return Math.max(0,Math.round(diff));
 }
 function tick(){
-  const n=tunisNow(), d=daysLeft(n);
+  const n=localNow(), d=daysLeft(n);
   drawLED(d);
   document.getElementById('bDays').textContent=d;
   const sec=n.s, min=n.mi+sec/60, hr=(n.h%12)+min/60;
